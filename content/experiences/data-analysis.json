@@ -3,39 +3,34 @@
   "category": "Data analysis",
   "role": "Independent project",
   "dates": "Dec 2026",
-  "description": "A data quality audit of tournament records from Dota 2, a five-on-five strategy game.",
-  "result": "The source’s “minute” column recorded sample order.",
+  "description": "Tournament scheduling and match results in Dota 2, a competitive esport played by teams of five.",
+  "result": "A tournament-specific forecast reserved 10 fewer minutes per series on average and allowed enough playing time for 96.5% of series.",
   "highlights": [
-    "Some logs started late or skipped a reading. I used Python to match timestamps across all ten players and locate the actual 10-, 20- and 30-minute marks.",
-    "At 20 minutes, 6,605 games lacked a verified player reading and 1,620 lacked a matching team total. I excluded those 8,225 games before summarizing the results in SQL."
+    "Analyzed 211,051 professional matches using Python and SQL. The dashboard compares how often teams came back to win across 11 years, by game time and size of the deficit.",
+    "Tested two scheduling approaches on 18,603 later best-of-three series. Both used only information available before each series started."
   ],
   "comparison": {
-    "caption": "Which games qualified for the 20-minute report?",
+    "caption": "How much playing time did each plan reserve?",
     "columns": [
-      "Audit result",
-      "Matches"
+      "Plan",
+      "Average time",
+      "Series that fit"
     ],
     "rows": [
       [
-        "Ended by 20 minutes",
-        "9,787"
+        "Fixed slot",
+        "130 min",
+        "96.3%"
       ],
       [
-        "Timing or totals unverified",
-        "8,225"
-      ],
-      [
-        "Teams tied at 20 minutes",
-        "440"
-      ],
-      [
-        "Verified and included",
-        "192,599"
+        "Tournament forecast",
+        "120 min",
+        "96.5%"
       ]
     ],
     "source": {
-      "label": "View the Python timestamp audit",
-      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/clock_audit.py"
+      "label": "Download the series forecasts",
+      "url": "https://kennyveloso.github.io/dota-pro-match-analysis/data/series-scheduling.csv"
     }
   },
   "tools": [
@@ -46,15 +41,15 @@
   ],
   "link": {
     "label": "Explore the match dashboard",
-    "url": "https://kennyveloso.github.io/dota-pro-match-analysis/"
+    "url": "https://kennyveloso.github.io/dota-pro-match-analysis/#scheduling"
   },
   "proof": {
-    "anchor": "dota-sponsorship",
-    "label": "What happened after one sponsorship renewal?",
-    "text": "Nouns Esports budgeted 72,000 DAI (about $72,000) for five players and a coach. The same five players won 33 of 47 games before renewal and 22 of 45 afterward. Only five opponents appeared in both periods. To estimate a return on the renewal, a sponsor would also need the cost and expected performance of a replacement roster.",
+    "anchor": "dota-scheduling",
+    "label": "How was the forecast tested?",
+    "text": "The forecast used up to 30 completed series from the same tournament. With fewer than 15, it used an estimate from earlier seasons. The comparison covers January 2024 through September 13, 2026 and measures the time spent playing. Breaks and broadcast segments need a separate allowance.",
     "link": {
-      "label": "Read the sponsor’s renewal budget",
-      "url": "https://nounsdao.github.io/discourse-archive/t/nouns-esports-proposal-dota-team-extension-july-october/1712/"
+      "label": "View the forecast code",
+      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/scheduling.py"
     }
   }
 }

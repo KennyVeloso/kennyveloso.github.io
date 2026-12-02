@@ -3,40 +3,29 @@
   "category": "Data analysis",
   "role": "Independent project",
   "dates": "Dec 2026",
-  "description": "Professional Dota 2 teams play five-on-five in leagues and tournaments. Each player controls a character and earns in-game gold to buy equipment. To win, a team must destroy the Ancient, the main building in its opponent’s base.",
-  "result": "How often do teams hold a gold lead, and how did one team perform after its sponsor renewed?",
+  "description": "Dota 2 is a five-on-five strategy game played in professional tournaments.",
+  "result": "How much can a match-length filter change a reported win rate?",
   "highlights": [
-    "Verified 20-minute gold leads against individual player records, then analyzed 192,599 professional matches with Python and SQL.",
-    "Compared 11 years of results using the same proportions of small and large leads in each year. On that basis, the team ahead at 20 minutes won between 72.8% and 78.5% of games, depending on the year.",
-    "Matched Nouns Esports’ sponsorship records to 92 games played by the same five players. They won 33 of 47 games under the first deal (70%) and 22 of 45 after renewal (49%)."
+    "I used Python to check the teams’ in-game currency totals against all ten player records. I then used SQL to compare the team ahead at 20 minutes with the final winner.",
+    "Among the 66,428 games that ended by 30 minutes, the team ahead at 20 minutes won 88.0%. Leaving out those shorter games made an early lead look less reliable."
   ],
   "comparison": {
-    "caption": "How often did a 20-minute gold lead hold up?",
+    "caption": "How often did the team ahead at 20 minutes win?",
     "columns": [
-      "Gold lead",
+      "Games included",
       "Matches",
       "Win rate"
     ],
     "rows": [
       [
-        "1–999",
-        "25,668",
-        "53.1%"
+        "All with a verified lead",
+        "192,599",
+        "74.7%"
       ],
       [
-        "1,000–2,999",
-        "46,549",
-        "61.5%"
-      ],
-      [
-        "3,000–4,999",
-        "38,161",
-        "72.5%"
-      ],
-      [
-        "5,000 or more",
-        "82,221",
-        "89.9%"
+        "Lasted past 30 minutes",
+        "126,171",
+        "67.6%"
       ]
     ]
   },
@@ -52,8 +41,8 @@
   },
   "proof": {
     "anchor": "dota-sponsorship",
-    "label": "What the sponsorship records show",
-    "text": "The renewal budgeted 72,000 DAI (about $72,000) for five players and a coach. Only five opponents appeared in both periods. The two win rates describe this team’s results. Estimating the return on that budget would also require a comparable alternative roster and its cost.",
+    "label": "What happened after one sponsorship renewal?",
+    "text": "Nouns Esports budgeted 72,000 DAI (about $72,000) for five players and a coach. The same five players won 33 of 47 games before renewal and 22 of 45 afterward. Only five opponents appeared in both periods. To estimate a return on the renewal, a sponsor would also need the cost and expected performance of a replacement roster.",
     "link": {
       "label": "Read the sponsor’s renewal budget",
       "url": "https://nounsdao.github.io/discourse-archive/t/nouns-esports-proposal-dota-team-extension-july-october/1712/"

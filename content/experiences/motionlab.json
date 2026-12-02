@@ -1,0 +1,31 @@
+{
+  "title": "MotionLab",
+  "category": "Animation pipeline",
+  "role": "Motion Pipeline Lead",
+  "dates": "Sep 2026 – Present",
+  "result": "21 reviewed combat animations added to Adaptive Zero",
+  "highlights": [
+    "Built a Python tool to capture and review generated motion on game characters. It requires a fresh review when the character model or animation files change.",
+    "Compared Kimodo motion options with the same prompt and seed to select a counterattack candidate for closer review.",
+    "Integrated solo motions and synchronized interactions for two to four characters."
+  ],
+  "tools": [
+    "Python",
+    "Kimodo",
+    "Unreal Engine 5"
+  ],
+  "preview": {
+    "title": "Spinning kicks on the playable character",
+    "caption": "High and continuous spinning kicks generated with Kimodo. I reviewed the animations on the game character and integrated the approved kicks into Unreal Engine.",
+    "video": "assets/previews/motionlab-spinning-kicks.mp4",
+    "poster": "assets/previews/motionlab-spinning-kicks.webp",
+    "width": 880,
+    "height": 510
+  },
+  "proof": {
+    "anchor": "motion-case",
+    "label": "How I tested the review tool",
+    "text": "Tests confirmed that matching files kept the saved approval and a changed model required a new review. The tool blocked a new recording if the record of its source files was missing or mismatched."
+  },
+  "link": null
+}

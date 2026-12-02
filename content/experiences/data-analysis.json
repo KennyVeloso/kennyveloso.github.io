@@ -1,0 +1,61 @@
+{
+  "title": "Dota 2 Pro Match Analysis",
+  "category": "Data analysis",
+  "role": "Independent project",
+  "dates": "Dec 2026",
+  "result": "In Dota 2, a competitive five-on-five esport, how often do teams hold a lead? And how did one team perform after its sponsor renewed?",
+  "highlights": [
+    "Verified 20-minute gold leads against individual player records, then analyzed 192,599 professional matches with Python and SQL. Gold is the resource teams use to buy equipment.",
+    "Compared 11 years of results using the same proportions of small and large leads in each year. On that basis, the team ahead at 20 minutes won between 72.8% and 78.5% of games, depending on the year.",
+    "Matched Nouns Esports’ sponsorship records to 92 games played by the same five players. They won 33 of 47 games under the first deal (70%) and 22 of 45 after renewal (49%)."
+  ],
+  "comparison": {
+    "caption": "How often did a 20-minute gold lead hold up?",
+    "columns": [
+      "Gold lead",
+      "Matches",
+      "Win rate"
+    ],
+    "rows": [
+      [
+        "1–999",
+        "25,668",
+        "53.1%"
+      ],
+      [
+        "1,000–2,999",
+        "46,549",
+        "61.5%"
+      ],
+      [
+        "3,000–4,999",
+        "38,161",
+        "72.5%"
+      ],
+      [
+        "5,000 or more",
+        "82,221",
+        "89.9%"
+      ]
+    ]
+  },
+  "tools": [
+    "Python",
+    "SQL",
+    "SQLite",
+    "JavaScript"
+  ],
+  "link": {
+    "label": "Explore the Dota 2 dashboard",
+    "url": "https://kennyveloso.github.io/dota-pro-match-analysis/"
+  },
+  "proof": {
+    "anchor": "dota-sponsorship",
+    "label": "What the sponsorship records show",
+    "text": "The renewal budgeted 72,000 DAI (about $72,000) for five players and a coach. Only five opponents appeared in both periods. The two win rates describe this team’s results. Estimating the return on that budget would also require a comparable alternative roster and its cost.",
+    "link": {
+      "label": "Read the sponsor’s renewal budget",
+      "url": "https://nounsdao.github.io/discourse-archive/t/nouns-esports-proposal-dota-team-extension-july-october/1712/"
+    }
+  }
+}

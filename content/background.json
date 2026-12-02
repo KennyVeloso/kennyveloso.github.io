@@ -1,0 +1,47 @@
+{
+  "education": [
+    {
+      "degree": "B.S. in Decision Sciences",
+      "school": "San Francisco State University",
+      "dates": "Mar 2023 – May 2025",
+      "detail": "3.5 GPA"
+    },
+    {
+      "degree": "A.S. in Business Administration",
+      "school": "Foothill–De Anza Community College",
+      "dates": "Jan 2020 – Mar 2023"
+    }
+  ],
+  "skills": [
+    {
+      "label": "Programming and data",
+      "items": [
+        "Python",
+        "C++",
+        "SQL",
+        "SQLite",
+        "JavaScript"
+      ]
+    },
+    {
+      "label": "Game development and AI",
+      "items": [
+        "Unreal Engine 5",
+        "Animation retargeting",
+        "Codex",
+        "Kimodo",
+        "Tripo"
+      ]
+    },
+    {
+      "label": "Testing and tooling",
+      "items": [
+        "Automation",
+        "Asset validation",
+        "Debugging",
+        "Unit and integration testing",
+        "Git/GitHub"
+      ]
+    }
+  ]
+}

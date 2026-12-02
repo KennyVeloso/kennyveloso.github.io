@@ -1,0 +1,34 @@
+{
+  "title": "Adaptive Zero",
+  "category": "Game development",
+  "role": "Gameplay & AI Tools Contributor",
+  "dates": "Sep 2026 – Present",
+  "result": "445 animation assets checked",
+  "highlights": [
+    "Built Python checks for joint angles and limb lengths across 41 character assemblies. Repaired seven motions the checks flagged.",
+    "Used Codex to add forward movement to follow-up punches and verified that attack timing stayed the same.",
+    "Automated import and rig setup for 14 Tripo-generated characters so they could use existing combat animations.",
+    "Built a reusable combat test area and integrated four paired attacks with collision checks and damage timed to contact frames."
+  ],
+  "tools": [
+    "Unreal Engine 5",
+    "Python",
+    "C++",
+    "Codex",
+    "Tripo"
+  ],
+  "preview": {
+    "title": "Combat tests in Unreal Engine",
+    "caption": "A running spin attack and an aerial punch hitting an enemy. I used Unreal test scenes like these to check movement, contact, and attack timing.",
+    "video": "assets/previews/adaptive-zero-combat.mp4",
+    "poster": "assets/previews/adaptive-zero-combat.webp",
+    "width": 960,
+    "height": 540
+  },
+  "proof": {
+    "anchor": "adaptive-case",
+    "label": "How I tested the combat change",
+    "text": "Matched Unreal gameplay tests showed that chained crosses advanced 16 cm and chained hooks and uppercuts advanced 20 cm. The attack timing matched the original behavior. The change merged into Adaptive Zero in November 2026."
+  },
+  "link": null
+}

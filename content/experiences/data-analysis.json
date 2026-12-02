@@ -3,9 +3,10 @@
   "category": "Data analysis",
   "role": "Independent project",
   "dates": "Dec 2026",
-  "result": "In Dota 2, a competitive five-on-five esport, how often do teams hold a lead? And how did one team perform after its sponsor renewed?",
+  "description": "Professional Dota 2 teams play five-on-five in leagues and tournaments. Each player controls a character and earns in-game gold to buy equipment. To win, a team must destroy the Ancient, the main building in its opponent’s base.",
+  "result": "How often do teams hold a gold lead, and how did one team perform after its sponsor renewed?",
   "highlights": [
-    "Verified 20-minute gold leads against individual player records, then analyzed 192,599 professional matches with Python and SQL. Gold is the resource teams use to buy equipment.",
+    "Verified 20-minute gold leads against individual player records, then analyzed 192,599 professional matches with Python and SQL.",
     "Compared 11 years of results using the same proportions of small and large leads in each year. On that basis, the team ahead at 20 minutes won between 72.8% and 78.5% of games, depending on the year.",
     "Matched Nouns Esports’ sponsorship records to 92 games played by the same five players. They won 33 of 47 games under the first deal (70%) and 22 of 45 after renewal (49%)."
   ],

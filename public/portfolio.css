@@ -277,6 +277,11 @@ nav .nav-contact { color: var(--accent); }
   font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.25 var(--heading);
   letter-spacing: -.025em;
 }
+.project-description {
+  margin-top: .75rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
 .project-proof { margin-top: .85rem; }
 .project-proof summary {
   width: fit-content;

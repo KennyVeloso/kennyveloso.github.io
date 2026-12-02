@@ -55,6 +55,7 @@ function renderExperience(id, entry) {
     '    <h3 id="' + id + '-title">' + escapeHtml(entry.title) + '</h3>',
     '    <p class="experience-role">' + escapeHtml(entry.role) + '</p>',
     '    <p class="dates">' + escapeHtml(entry.dates) + '</p>',
+    ...(entry.description ? ['    <p class="project-description">' + escapeHtml(entry.description) + '</p>'] : []),
     ...(entry.preview ? [renderPreview(id, entry.preview)] : []),
     ...(entry.comparison ? [renderComparison(entry.comparison)] : []),
     '  </div>',

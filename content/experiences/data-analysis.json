@@ -1,36 +1,42 @@
 {
-  "title": "Dota 2 Pro Match Analysis",
+  "title": "Dota 2 Competitive Analysis",
   "category": "Data analysis",
   "role": "Independent project",
   "dates": "Dec 2026",
-  "description": "Tournament scheduling and match results in Dota 2, a competitive esport played by teams of five.",
-  "result": "A tournament-specific forecast reserved 10 fewer minutes per series on average and allowed enough playing time for 96.5% of series.",
+  "description": "Match results and character choices in Dota 2, a competitive esport played by two teams of five.",
+  "result": "Rubick was the most-picked character in six of the 11 years studied.",
   "highlights": [
-    "Analyzed 211,051 professional matches using Python and SQL. The dashboard compares how often teams came back to win across 11 years, by game time and size of the deficit.",
-    "Tested two scheduling approaches on 18,603 later best-of-three series. Both used only information available before each series started."
+    "Analyzed 211,051 professional esports matches with Python and SQL. The two starting sides split opening-game wins 50.4% to 49.6% in best-of-three series.",
+    "Reconstructed team leads minute by minute and found that roughly 1 in 240 games with complete records ended in a major comeback.",
+    "Calculated yearly pick rates for 127 characters across 189,441 matches and built a JavaScript dashboard to show how their popularity changed over time."
   ],
   "comparison": {
-    "caption": "How much playing time did each plan reserve?",
+    "caption": "Most-picked characters, 2016–September 2026",
     "columns": [
-      "Plan",
-      "Average time",
-      "Series that fit"
+      "Character",
+      "Times picked",
+      "Share of matches"
     ],
     "rows": [
       [
-        "Fixed slot",
-        "130 min",
-        "96.3%"
+        "Rubick",
+        "47,833",
+        "25.25%"
       ],
       [
-        "Tournament forecast",
-        "120 min",
-        "96.5%"
+        "Tiny",
+        "35,084",
+        "18.52%"
+      ],
+      [
+        "Ember Spirit",
+        "30,687",
+        "16.20%"
       ]
     ],
     "source": {
-      "label": "Download the series forecasts",
-      "url": "https://kennyveloso.github.io/dota-pro-match-analysis/data/series-scheduling.csv"
+      "label": "See character rankings by year",
+      "url": "https://kennyveloso.github.io/dota-pro-match-analysis/#character-trends"
     }
   },
   "tools": [
@@ -40,16 +46,16 @@
     "JavaScript"
   ],
   "link": {
-    "label": "Explore the match dashboard",
-    "url": "https://kennyveloso.github.io/dota-pro-match-analysis/#scheduling"
+    "label": "Explore the full match dashboard",
+    "url": "https://kennyveloso.github.io/dota-pro-match-analysis/"
   },
   "proof": {
-    "anchor": "dota-scheduling",
-    "label": "How was the forecast tested?",
-    "text": "The forecast used up to 30 completed series from the same tournament. With fewer than 15, it used an estimate from earlier seasons. The comparison covers January 2024 through September 13, 2026 and measures the time spent playing. Breaks and broadcast segments need a separate allowance.",
+    "anchor": "dota-methods",
+    "label": "How did I measure picks and comebacks?",
+    "text": "For each year, I divided the number of matches featuring a character by the number with complete team and character selections. For comebacks, I checked whether the winning team had ever fallen more than 20,000 gold behind. Gold is what teams spend on equipment. Of 200,737 games with complete gold records, 835 met that definition. The 2026 data runs through September 13.",
     "link": {
-      "label": "View the forecast code",
-      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/scheduling.py"
+      "label": "View the character ranking code",
+      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/character_trends.py"
     }
   }
 }

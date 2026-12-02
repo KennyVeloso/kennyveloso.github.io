@@ -4,11 +4,11 @@
   "role": "Independent project",
   "dates": "Dec 2026",
   "description": "Match results and character choices in Dota 2, a competitive esport played by two teams of five.",
-  "result": "Rubick was the most-picked character in six of the 11 years studied.",
+  "result": "In best-of-three series openers, teams on the Radiant side won 50.8% of games when they picked characters first and 50.1% when they picked second.",
   "highlights": [
-    "Analyzed 211,051 professional esports matches with Python and SQL. The two starting sides split opening-game wins 50.4% to 49.6% in best-of-three series.",
-    "Reconstructed team leads minute by minute and found that roughly 1 in 240 games with complete records ended in a major comeback.",
-    "Calculated yearly pick rates for 127 characters across 189,441 matches and built a JavaScript dashboard to show how their popularity changed over time."
+    "Analyzed 211,051 professional esports matches with Python and SQL. Opening-game results suggest taking Radiant on a coin-flip win and leaving pick order to the opponent.",
+    "Reconstructed team leads minute by minute and found a major comeback in about 1 in 240 tracked games.",
+    "Calculated how often teams chose each of 127 characters across 189,441 matches and built a JavaScript dashboard to show how their popularity changed by year."
   ],
   "comparison": {
     "caption": "Most-picked characters, 2016–September 2026",
@@ -51,11 +51,11 @@
   },
   "proof": {
     "anchor": "dota-methods",
-    "label": "How did I measure picks and comebacks?",
-    "text": "For each year, I divided the number of matches featuring a character by the number with complete team and character selections. For comebacks, I checked whether the winning team had ever fallen more than 20,000 gold behind. Gold is what teams spend on equipment. Of 200,737 games with complete gold records, 835 met that definition. The 2026 data runs through September 13.",
+    "label": "How did I compare starting sides, character picks, and comebacks?",
+    "text": "I compared starting sides in 52,922 best-of-three series openers with all ten character picks recorded. The match records omit coin-flip winners. Each year, I ranked characters by the share of games they appeared in, using games with both teams identified and all ten picks recorded. I counted a major comeback when the winner had trailed by more than 20,000 gold, the currency teams use to buy equipment. That happened in 835 of 200,737 games with complete gold records. The 2026 data runs through September 13.",
     "link": {
-      "label": "View the character ranking code",
-      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/character_trends.py"
+      "label": "See win rates by starting side and pick order",
+      "url": "https://kennyveloso.github.io/dota-pro-match-analysis/#draft-sides"
     }
   }
 }

@@ -76,7 +76,7 @@ function renderExperience(id, entry) {
   ].join('\n');
 }
 
-function renderComparison({ caption, columns, rows }) {
+function renderComparison({ caption, columns, rows, source }) {
   return [
     '<table class="project-comparison">',
     '<caption>' + escapeHtml(caption) + '</caption>',
@@ -85,6 +85,7 @@ function renderComparison({ caption, columns, rows }) {
       '<tr><th scope="row">' + escapeHtml(label) + '</th>' +
       values.map((value) => '<td>' + escapeHtml(value) + '</td>').join('') + '</tr>'
     ).join('') + '</tbody></table>',
+    ...(source ? [renderLink(source)] : []),
   ].join('\n');
 }
 

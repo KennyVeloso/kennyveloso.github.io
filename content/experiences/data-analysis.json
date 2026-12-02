@@ -3,31 +3,40 @@
   "category": "Data analysis",
   "role": "Independent project",
   "dates": "Dec 2026",
-  "description": "Dota 2 is a five-on-five strategy game played in professional tournaments.",
-  "result": "How much can a match-length filter change a reported win rate?",
+  "description": "A data quality audit of tournament records from Dota 2, a five-on-five strategy game.",
+  "result": "The source’s “minute” column recorded sample order.",
   "highlights": [
-    "I used Python to check the teams’ in-game currency totals against all ten player records. I then used SQL to compare the team ahead at 20 minutes with the final winner.",
-    "Among the 66,428 games that ended by 30 minutes, the team ahead at 20 minutes won 88.0%. Leaving out those shorter games made an early lead look less reliable."
+    "Some logs started late or skipped a reading. I used Python to match timestamps across all ten players and locate the actual 10-, 20- and 30-minute marks.",
+    "At 20 minutes, 6,605 games lacked a verified player reading and 1,620 lacked a matching team total. I excluded those 8,225 games before summarizing the results in SQL."
   ],
   "comparison": {
-    "caption": "How often did the team ahead at 20 minutes win?",
+    "caption": "Which games qualified for the 20-minute report?",
     "columns": [
-      "Games included",
-      "Matches",
-      "Win rate"
+      "Audit result",
+      "Matches"
     ],
     "rows": [
       [
-        "All with a verified lead",
-        "192,599",
-        "74.7%"
+        "Ended by 20 minutes",
+        "9,787"
       ],
       [
-        "Lasted past 30 minutes",
-        "126,171",
-        "67.6%"
+        "Timing or totals unverified",
+        "8,225"
+      ],
+      [
+        "Teams tied at 20 minutes",
+        "440"
+      ],
+      [
+        "Verified and included",
+        "192,599"
       ]
-    ]
+    ],
+    "source": {
+      "label": "View the Python timestamp audit",
+      "url": "https://github.com/KennyVeloso/dota-pro-match-analysis/blob/main/analysis/clock_audit.py"
+    }
   },
   "tools": [
     "Python",
@@ -36,7 +45,7 @@
     "JavaScript"
   ],
   "link": {
-    "label": "Explore the Dota 2 dashboard",
+    "label": "Explore the match dashboard",
     "url": "https://kennyveloso.github.io/dota-pro-match-analysis/"
   },
   "proof": {

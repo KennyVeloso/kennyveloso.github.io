@@ -4,9 +4,9 @@
   "role": "Independent project",
   "dates": "Dec 2026",
   "description": "Match results and character choices in Dota 2, a competitive esport played by two teams of five.",
-  "result": "In best-of-three series openers, teams on the Radiant side won 50.8% of games when they picked characters first and 50.1% when they picked second.",
+  "result": "The Radiant side won 51.2% of matches and the Dire side won 48.8%.",
   "highlights": [
-    "Analyzed 211,051 professional esports matches with Python and SQL. Opening-game results suggest taking Radiant on a coin-flip win and leaving pick order to the opponent.",
+    "Analyzed 211,051 professional esports matches with Python and SQL. Neither starting side had a clear advantage overall.",
     "Reconstructed team leads minute by minute and found a major comeback in about 1 in 240 tracked games.",
     "Calculated how often teams chose each of 127 characters across 189,441 matches and built a JavaScript dashboard to show how their popularity changed by year."
   ],
@@ -52,7 +52,7 @@
   "proof": {
     "anchor": "dota-methods",
     "label": "How did I compare starting sides, character picks, and comebacks?",
-    "text": "I compared starting sides in 52,922 best-of-three series openers with all ten character picks recorded. The match records omit coin-flip winners. Each year, I ranked characters by the share of games they appeared in, using games with both teams identified and all ten picks recorded. I counted a major comeback when the winner had trailed by more than 20,000 gold, the currency teams use to buy equipment. That happened in 835 of 200,737 games with complete gold records. The 2026 data runs through September 13.",
+    "text": "I counted each match ID once. Radiant won 108,108 matches and Dire won 102,943. The dashboard’s pick-order comparison uses the 204,538 matches with complete drafts. Each year, I ranked characters by the share of games they appeared in, using games with both teams identified and all ten picks recorded. I counted a major comeback when the winner had trailed by more than 20,000 gold, the currency teams use to buy equipment. That happened in 835 of 200,737 games with complete gold records. The 2026 data runs through September 13.",
     "link": {
       "label": "See win rates by starting side and pick order",
       "url": "https://kennyveloso.github.io/dota-pro-match-analysis/#draft-sides"

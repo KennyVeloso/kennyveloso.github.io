@@ -3,3 +3,4 @@
 *.webp -text
 *.woff2 -text
 *.png -text
+*.pdf binary

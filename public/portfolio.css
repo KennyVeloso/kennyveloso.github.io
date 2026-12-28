@@ -346,6 +346,7 @@ nav .nav-contact { color: var(--accent); }
   font-weight: 800;
 }
 .text-link:hover { color: var(--accent-hover); }
+.hero-intro .text-link { display: inline; margin: 0; font-size: inherit; white-space: nowrap; }
 
 .project-result {
   margin-bottom: .75rem;

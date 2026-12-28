@@ -75,5 +75,9 @@
     "label": "How I tested the combat change",
     "text": "Matched Unreal gameplay tests showed that chained crosses advanced 16 cm and chained hooks and uppercuts advanced 20 cm. The attack timing matched the original behavior. The change merged into Adaptive Zero in November 2026."
   },
-  "link": null
+  "link": {
+    "label": "Visit the official Adaptive Zero website",
+    "url": "https://azga.me/",
+    "newTab": true
+  }
 }

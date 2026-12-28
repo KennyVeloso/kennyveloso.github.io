@@ -10,6 +10,8 @@ Changes committed to `main` build and publish through GitHub Actions. To preview
 
 ## Updating the previews
 
+The homepage and project section both use the official game URL in [adaptive-zero.json](content/experiences/adaptive-zero.json). The portfolio hosts its own copies of the previews. Changes in MotionLab or on the game website stay separate until you publish updated files here. The combat reel is an independent video and needs its own export when the featured moves change.
+
 1. Put a clip and its poster in [public/assets/previews](public/assets/previews) with the same name, such as `axe-kick.mp4` and `axe-kick.webp`. Use lowercase letters, numbers and hyphens. Use a JPG for an interface screenshot.
 2. In [adaptive-zero.json](content/experiences/adaptive-zero.json), edit `reel` for the homepage or `preview` for the featured project clip. To add another clip, copy an entry in `gallery.items`. Set `video` to the name without the extension, then update the title, duration and caption. Array order controls display order.
 3. In [motionlab.json](content/experiences/motionlab.json), add screenshots to `gallery.items`. Set `image` to the JPG name without the extension. Describe the screen in `alt` and explain the review step in `caption`. Use `related` to link the matching video name or leave it out for an image alone.

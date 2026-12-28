@@ -22,7 +22,10 @@ function renderLink(link) {
       throw new Error('Experience links must use HTTPS or point to a section on this page.');
     }
   }
-  return '<a class="text-link" href="' + escapeHtml(link.url) + '">' + escapeHtml(link.label) + '</a>';
+  const label = escapeHtml(link.label);
+  const target = link.newTab ? ' target="_blank" rel="noopener" aria-label="' + label + ' (opens in a new tab)"' : '';
+  const icon = link.newTab ? '<span aria-hidden="true">&nbsp;↗</span>' : '';
+  return '<a class="text-link" href="' + escapeHtml(link.url) + '"' + target + '>' + label + icon + '</a>';
 }
 
 const assets = new Set(await readdir(file('public/assets/previews/')));
@@ -163,7 +166,9 @@ const [template, background, entries] = await Promise.all([
   Promise.all(experienceOrder.map((id) => readJson('content/experiences/' + id + '.json'))),
 ]);
 const reel = entries.find(entry => entry.reel).reel;
+const game = entries[experienceOrder.indexOf('adaptive-zero')];
 const html = template
+  .replace('<!-- GAME_LINK -->', () => game.link ? renderLink({ ...game.link, label: game.title }) : escapeHtml(game.title))
   .replace('<!-- HERO_REEL -->', () => renderMedia(reel, 'hero-reel'))
   .replace('<!-- REEL_POSTER -->', () => mediaPath(reel.video + '.webp').slice(1))
   .replace('<!-- EXPERIENCE_ROWS -->', () => entries.map((entry, index) => renderExperience(experienceOrder[index], entry)).join('\n'))

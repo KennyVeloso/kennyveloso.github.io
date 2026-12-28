@@ -17,13 +17,58 @@
     "Codex",
     "Tripo"
   ],
+  "reel": {
+    "video": "combat-reel",
+    "title": "Adaptive Zero combat reel",
+    "duration": "0:19",
+    "caption": "Eight animation tests from Adaptive Zero, from a spinning kick to a five-hit combo. The clips show how the characters move, make contact and recover."
+  },
   "preview": {
-    "title": "Combat tests in Unreal Engine",
-    "caption": "A running spin attack and an aerial punch hitting an enemy. I used Unreal test scenes like these to check movement, contact, and attack timing.",
-    "video": "assets/previews/adaptive-zero-combat.mp4",
-    "poster": "assets/previews/adaptive-zero-combat.webp",
-    "width": 960,
-    "height": 540
+    "video": "elbow-combo",
+    "title": "Elbow to spinning heel",
+    "duration": "0:04",
+    "caption": "The opening elbow closes the gap. Watch how the player stays in range for all four hits, including the spinning finish."
+  },
+  "gallery": {
+    "title": "More combat clips",
+    "items": [
+      {
+        "video": "jump-attack",
+        "title": "Dropkick in two views",
+        "duration": "0:05",
+        "caption": "The same jump attack plays twice. The first angle shows the knockdown. From the side, you can see both feet hit together."
+      },
+      {
+        "video": "evasion-counter",
+        "title": "Dodges and counters",
+        "duration": "0:06",
+        "caption": "Three separate tests show an aerial dodge, a counter that turns an incoming kick into a knockdown, and a low spinning sweep."
+      },
+      {
+        "video": "warden-throw",
+        "title": "Warden powerbomb",
+        "duration": "0:05",
+        "caption": "A side view of the Warden’s grab, lift and slam. I use this angle to check that the two characters move together throughout the throw."
+      },
+      {
+        "video": "breakthrough",
+        "title": "Five-hit combo",
+        "duration": "0:06",
+        "caption": "The buttons in the corner show the input for each strike. This test adds a charged kick after the spinning heel kick."
+      },
+      {
+        "video": "adaptive-zero-combat",
+        "title": "Running attacks",
+        "duration": "0:06",
+        "caption": "An early Unreal Engine test of a running spin kick and an aerial punch. I used these scenes to check movement and attack timing."
+      },
+      {
+        "video": "axe-kick",
+        "title": "Axe kick finish",
+        "duration": "0:04",
+        "caption": "Two punches lead into an overhead kick. This test slows the last strike slightly to show the windup, impact and return to guard."
+      }
+    ]
   },
   "proof": {
     "anchor": "adaptive-case",

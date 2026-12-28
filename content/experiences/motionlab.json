@@ -15,12 +15,36 @@
     "Unreal Engine 5"
   ],
   "preview": {
-    "title": "Spinning kicks on the playable character",
-    "caption": "High and continuous spinning kicks generated with Kimodo. I reviewed the animations on the game character and integrated the approved kicks into Unreal Engine.",
-    "video": "assets/previews/motionlab-spinning-kicks.mp4",
-    "poster": "assets/previews/motionlab-spinning-kicks.webp",
-    "width": 880,
-    "height": 510
+    "video": "motionlab-spinning-kicks",
+    "title": "Spinning kicks on the character rig",
+    "duration": "0:04",
+    "caption": "I reviewed these Kimodo kicks on the playable character before integrating them into Unreal Engine."
+  },
+  "gallery": {
+    "title": "Inside MotionLab",
+    "items": [
+      {
+        "image": "motionlab-combat",
+        "title": "Combo timing",
+        "alt": "MotionLab’s Exchanges player paused on the fourth hit of a five-hit sequence, with each strike marked on the timeline.",
+        "caption": "I can replay a single strike and pause at impact. Here the spinning heel kick lands on frame 158.",
+        "related": "breakthrough"
+      },
+      {
+        "image": "motionlab-skills",
+        "title": "Skill trees and camera angles",
+        "alt": "The Jump Attack skill selected in MotionLab, with a side view of the dropkick, its controls and follow-up skills.",
+        "caption": "Each skill links to its inputs and recording. The side camera shows both boots making contact on frame 25.",
+        "related": "jump-attack"
+      },
+      {
+        "image": "motionlab-library",
+        "title": "Animation library",
+        "alt": "MotionLab’s library filtered to the Warden’s attacks, showing the lift in a two-character throw alongside a grid of moves.",
+        "caption": "I filter moves by character and attack type, then flag the exact frame that needs another pass.",
+        "related": "warden-throw"
+      }
+    ]
   },
   "proof": {
     "anchor": "motion-case",

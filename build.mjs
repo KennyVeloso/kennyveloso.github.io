@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 
 const file = (name) => new URL(name, import.meta.url);
 const readJson = async (name) => JSON.parse(await readFile(file(name), 'utf8'));
@@ -25,24 +25,66 @@ function renderLink(link) {
   return '<a class="text-link" href="' + escapeHtml(link.url) + '">' + escapeHtml(link.label) + '</a>';
 }
 
-function renderPreview(id, preview) {
-  for (const [path, extension] of [[preview.video, 'mp4'], [preview.poster, 'webp']]) {
-    if (!new RegExp('^assets/previews/[a-z0-9-]+\\.' + extension + '$').test(path)) {
-      throw new Error('Preview assets must be local files in public/assets/previews.');
-    }
+const assets = new Set(await readdir(file('public/assets/previews/')));
+const media = new Map();
+
+function mediaPath(filename) {
+  if (!assets.has(filename)) throw new Error('Missing preview file: ' + filename);
+  return './assets/previews/' + filename;
+}
+
+// The links work on their own. The viewer adds playback, zoom and navigation.
+function renderMedia(item, style, anchor) {
+  const { video, image, related, duration, caption, title, alt } = item;
+  const key = video || image;
+  const validKey = value => typeof value === 'string' && /^[a-z0-9-]+$/.test(value);
+  if (Boolean(video) === Boolean(image) || !validKey(key) || media.has(key) ||
+      (related && (!image || !validKey(related))) ||
+      !title || !caption || (image && !alt) || (video && !/^\d+:[0-5]\d$/.test(duration))) {
+    throw new Error('Invalid or duplicate preview: ' + key);
   }
+  media.set(key, item);
+  const thumb = mediaPath(key + (image ? '.jpg' : '.webp'));
+  const href = image ? thumb : mediaPath(key + '.mp4');
+  const hero = style === 'hero-reel';
+  const label = escapeHtml(title);
+  const description = escapeHtml(caption);
+  const play = '<span class="play-icon" aria-hidden="true"></span>';
+  const clock = '<span class="duration">' + escapeHtml(duration || '') + '</span>';
+  const expand = '<span class="expand-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>';
   return [
-    '    <figure class="project-preview" id="' + id + '-preview">',
-    '      <video controls playsinline preload="none" width="' + preview.width + '" height="' + preview.height + '"',
-    '        poster="./' + escapeHtml(preview.poster) + '" aria-labelledby="' + id + '-preview-title" aria-describedby="' + id + '-preview-caption">',
-    '        <source src="./' + escapeHtml(preview.video) + '" type="video/mp4">',
-    '        <a href="./' + escapeHtml(preview.video) + '">Open video</a>',
-    '      </video>',
-    '      <figcaption>',
-    '        <strong id="' + id + '-preview-title">' + escapeHtml(preview.title) + '</strong>',
-    '        <p id="' + id + '-preview-caption">' + escapeHtml(preview.caption) + '</p>',
-    '      </figcaption>',
-    '    </figure>',
+    '<figure class="media-card ' + style + '" id="' + (anchor || key) + '">',
+    '  <a class="media-link" href="' + href + '" data-media="' + key + '" data-kind="' + (video ? 'video' : 'image') + '"',
+    '     data-title="' + label + '" data-caption="' + description + '"' + (related ? ' data-related="' + escapeHtml(related) + '"' : ''),
+    '     aria-label="' + (video ? 'Play ' : 'Enlarge ') + label + (video ? ', ' + duration : '') + '">',
+    '    <span class="media-frame">',
+    '      <img src="' + thumb + '" alt="' + escapeHtml(alt || '') + '" width="1280" height="720" ' +
+      (hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"') + '>',
+    !hero ? (video ? play + clock : expand) : '',
+    '    </span>',
+    '    <strong class="media-title">' + (hero ? play + label + clock : label) + '</strong>',
+    '  </a>',
+    ...(style === 'project-preview' || image ? [
+      '  <figcaption>' + description,
+      ...(related ? [
+        '    <a class="watch-match" href="' + mediaPath(related + '.mp4') + '" data-clip="' + related + '" aria-label="Watch the move from ' + label + '">' +
+        play + 'Watch the move</a>',
+      ] : []),
+      '  </figcaption>',
+    ] : []),
+    '</figure>',
+  ].join('\n');
+}
+
+function renderGallery(id, gallery) {
+  const images = gallery.items.every(item => item.image);
+  return [
+    '<section class="gallery ' + (images ? 'screens' : 'clips') + '" id="' + id + '-gallery" aria-labelledby="' + id + '-gallery-title">',
+    '  <h4 id="' + id + '-gallery-title">' + escapeHtml(gallery.title) + '</h4>',
+    '  <div class="gallery-grid">',
+    ...gallery.items.map(item => renderMedia(item, 'gallery-item')),
+    '  </div>',
+    '</section>',
   ].join('\n');
 }
 
@@ -50,13 +92,19 @@ function renderExperience(id, entry) {
   const proof = entry.proof;
   return [
     '<article class="experience-row" id="' + id + '" aria-labelledby="' + id + '-title">',
+    '  <header class="project-header">',
+    '    <div>',
+    '      <p class="label">' + escapeHtml(entry.category) + '</p>',
+    '      <h3 id="' + id + '-title">' + escapeHtml(entry.title) + '</h3>',
+    '    </div>',
+    '    <div class="project-byline">',
+    '      <p class="experience-role">' + escapeHtml(entry.role) + '</p>',
+    '      <p class="dates">' + escapeHtml(entry.dates) + '</p>',
+    '    </div>',
+    '  </header>',
     '  <div class="experience-meta">',
-    '    <p class="label">' + escapeHtml(entry.category) + '</p>',
-    '    <h3 id="' + id + '-title">' + escapeHtml(entry.title) + '</h3>',
-    '    <p class="experience-role">' + escapeHtml(entry.role) + '</p>',
-    '    <p class="dates">' + escapeHtml(entry.dates) + '</p>',
     ...(entry.description ? ['    <p class="project-description">' + escapeHtml(entry.description) + '</p>'] : []),
-    ...(entry.preview ? [renderPreview(id, entry.preview)] : []),
+    ...(entry.preview ? [renderMedia(entry.preview, 'project-preview', id + '-preview')] : []),
     ...(entry.comparison ? [renderComparison(entry.comparison)] : []),
     '  </div>',
     '  <div class="experience-detail">',
@@ -72,6 +120,7 @@ function renderExperience(id, entry) {
       '    </details>',
     ] : []),
     '  </div>',
+    ...(entry.gallery ? [renderGallery(id, entry.gallery)] : []),
     '</article>',
   ].join('\n');
 }
@@ -113,11 +162,19 @@ const [template, background, entries] = await Promise.all([
   readJson('content/background.json'),
   Promise.all(experienceOrder.map((id) => readJson('content/experiences/' + id + '.json'))),
 ]);
+const reel = entries.find(entry => entry.reel).reel;
 const html = template
+  .replace('<!-- HERO_REEL -->', () => renderMedia(reel, 'hero-reel'))
+  .replace('<!-- REEL_POSTER -->', () => mediaPath(reel.video + '.webp').slice(1))
   .replace('<!-- EXPERIENCE_ROWS -->', () => entries.map((entry, index) => renderExperience(experienceOrder[index], entry)).join('\n'))
   .replace('<!-- EDUCATION_ROWS -->', () => renderEducation(background.education))
   .replace('<!-- SKILL_GROUPS -->', () => renderSkills(background.skills));
 
+for (const item of media.values()) {
+  if (item.related && !media.get(item.related)?.video) {
+    throw new Error('Missing related video: ' + item.related);
+  }
+}
 await mkdir(file('dist/'), { recursive: true });
 await cp(file('public/'), file('dist/'), { recursive: true });
 await writeFile(file('dist/index.html'), html, 'utf8');
